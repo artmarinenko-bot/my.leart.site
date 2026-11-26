@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+
+<html lang="uk">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="#cd702c" name="theme-color"/>
+<title>Безкоштовна консультація: система продажів для експерта | Артем Мариненко</title>
+<style>
+/* Єдина дизайн-система сайту консультації.
+   Основа: «Сам собі таргетолог» — Manrope / помаранчевий / графіт / білий. */
+:root {
+  --font: Arial, Helvetica, sans-serif;
+  --white: #ffffff;
+  --surface: #f2f3f4;
+  --graphite: #262626;
+  --secondary-text: #545454;
+  --text-on-dark: #e4e4e4;
+  --hero-orange: #cd702c;
+  --accent: #c65308;
+  --accent-hover: #a44205;
+  --accent-bright: #ed7c29;
+  --divider-light: #cccccc;
+  --divider-dark: #737373;
+  --card-border: #e4e4e4;
+  --radius-card: 24px;
+  --radius-panel: 32px;
+  --radius-section: 48px;
+  --radius-button: 50px;
+  --content-max: 1160px;
+  --page-gutter: 32px;
+  --section-spacing: 88px;
+  --title-spacing: 42px;
+  --paragraph-spacing: 16px;
+  --card-padding: 28px;
+  --card-gap: 20px;
+  --font-body: 16px;
+  --font-h1: clamp(58px, 5.3vw, 86px);
+  --font-h2: clamp(30px, 3.7vw, 48px);
+  --font-h3: 21px;
+  --font-lead: 20px;
+  --leading-body: 1.65;
+  --leading-h1: 1.04;
+  --leading-h2: 1.17;
+  --leading-h3: 1.4;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 30px; }
+body {
+  margin: 0;
+  min-width: 0;
+  background: var(--white);
+  color: var(--graphite);
+  font-family: var(--font);
+  font-size: var(--font-body);
+  font-weight: 400;
+  line-height: var(--leading-body);
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+::selection { background: var(--graphite); color: var(--white); }
+:focus-visible { outline: 3px solid var(--accent-bright); outline-offset: 4px; }
+.container { width: min(var(--content-max), calc(100% - 2 * var(--page-gutter))); margin-inline: auto; }
+.section { padding-block: var(--section-spacing); }
+.section--white { background: var(--white); }
+.section-header { max-width: 990px; margin: 0 0 var(--title-spacing); }
+h1, h2, h3, p { overflow-wrap: break-word; }
+h1 {
+  margin: 24px 0 28px;
+  font-size: var(--font-h1);
+  font-weight: 800;
+  line-height: var(--leading-h1);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+h2, .section-title {
+  margin: 0;
+  font-size: var(--font-h2);
+  font-weight: 800;
+  line-height: var(--leading-h2);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+h3 {
+  margin: 0 0 12px;
+  font-size: var(--font-h3);
+  font-weight: 700;
+  line-height: var(--leading-h3);
+  letter-spacing: -.015em;
+}
+p { margin: 0 0 var(--paragraph-spacing); }
+p:last-child { margin-bottom: 0; }
+.eyebrow {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.section-intro { max-width: 800px; margin: 20px 0 0; font-size: 20px; line-height: 1.65; color: var(--secondary-text); }
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-shrink: 0;
+  width: 280px;
+  max-width: 100%;
+  min-height: 58px;
+  padding: 18px 25px;
+  border: 0;
+  border-radius: var(--radius-button);
+  background: var(--accent);
+  color: var(--white);
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color .2s ease, transform .2s ease;
+}
+.cta:hover { background: var(--accent-hover); transform: translateY(-2px); }
+.cta-arrow { flex: 0 0 auto; font-size: 20px; font-weight: 400; line-height: 1; }
+
+/* Перший екран */
+.hero { position: relative; overflow: hidden; padding: 62px 0 54px; background: var(--hero-orange); color: var(--white); }
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
+  grid-template-areas: 'copy art' 'action art';
+  align-items: center;
+  column-gap: clamp(28px, 4.5vw, 68px);
+}
+.hero-copy { grid-area: copy; min-width: 0; align-self: end; }
+.hero .eyebrow { max-width: 640px; color: var(--white); }
+.hero h1 { max-width: 740px; color: var(--white); font-size: clamp(58px, 4.45vw, 66px); }
+.orange-text { color: var(--white); }
+.word-keep { white-space: normal; }
+.hero-lead {
+  max-width: 540px;
+  margin: 0;
+  font-size: var(--font-lead);
+  line-height: 1.65;
+  font-weight: 400;
+  color: var(--white);
+}
+.hero-action { grid-area: action; align-self: start; margin-top: 32px; position: relative; z-index: 3; }
+.hero .cta, .results-action .cta, .final .cta { width: 340px; }
+.hero .cta { background: var(--graphite); color: var(--white); }
+.hero .cta:hover { background: #404040; }
+.hero-art { grid-area: art; position: relative; display: flex; align-self: end; align-items: flex-end; justify-content: center; min-width: 0; isolation: isolate; }
+.hero-art picture { display: block; width: 100%; max-width: 415px; }
+.hero-art img { width: 100%; height: auto; object-fit: contain; object-position: center bottom; }
+
+/* Для кого консультація, якщо ви… */
+#situations { background: var(--surface); }
+#situations .situations-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--card-gap); }
+.situation-card {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--card-gap);
+  min-width: 0;
+  min-height: 190px;
+  padding: var(--card-padding);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-card);
+  background: var(--white);
+}
+.situation-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.situation-card:last-child .situation-text { max-width: 860px; }
+.situation-visual { width: 128px; height: 128px; border-radius: 18px; background: var(--surface); overflow: hidden; }
+.situation-visual img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.situation-text { min-width: 0; }
+.situation-card h3 { margin-bottom: 12px; }
+.situation-card p { margin: 0; color: var(--secondary-text); font-size: var(--font-body); line-height: 1.65; }
+
+/* Що ви отримаєте */
+#results { background: var(--white); }
+.results-list { max-width: 970px; margin-inline: auto; }
+.result-item { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: start; gap: var(--card-gap); padding: var(--card-padding) 0; border-bottom: 1px solid var(--divider-light); }
+.result-item:last-child { border-bottom: 0; }
+.result-icon { display: grid; place-items: center; width: 32px; height: 32px; color: var(--accent); }
+.result-icon svg { display: block; width: 26px; height: 26px; }
+.result-content h3 { margin-bottom: 12px; }
+.result-content p { max-width: 790px; margin: 0; color: var(--secondary-text); font-size: var(--font-body); line-height: 1.65; }
+.results-action { margin-top: 36px; text-align: center; }
+
+/* Як проходить консультація */
+#process { background: var(--surface); }
+.consult-steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--card-gap); }
+.consult-step { --step-inset: var(--card-padding); display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--card-border); border-radius: var(--radius-card); background: var(--white); }
+.consult-step__media { flex: 0 0 auto; margin: var(--step-inset) var(--step-inset) 0; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 16px; background: #2b1e12; }
+.consult-step__media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.consult-step__body { display: flex; flex: 1; flex-direction: column; gap: 12px; padding: 18px var(--step-inset) var(--step-inset); }
+.consult-step__title { margin: 0; color: var(--accent); font-size: 14px; line-height: 1.5; letter-spacing: .08em; font-weight: 700; }
+.consult-step__body p { margin: 0; color: var(--graphite); font-size: var(--font-body); line-height: 1.65; }
+
+/* Переваги системи продажів */
+#audience { background: var(--white); }
+#audience .section-title { max-width: 930px; }
+.audience-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--card-gap); }
+.audience-card {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: start;
+  align-items: center;
+  column-gap: 16px;
+  row-gap: 14px;
+  min-width: 0; min-height: 254px; padding: var(--card-padding);
+  border: 1px solid var(--card-border); border-radius: var(--radius-card);
+  background: var(--surface);
+}
+.benefit-icon {
+  display: grid; place-items: center; width: 54px; height: 54px;
+  grid-column: 1; grid-row: 1; margin: 0;
+  border-radius: 16px; background: var(--white); color: var(--accent);
+}
+.benefit-icon-svg { display: block; width: 36px; height: 36px; }
+.audience-card h3 { grid-column: 2; grid-row: 1; margin: 0; font-size: var(--font-h3); line-height: 1.4; font-weight: 700; }
+.audience-card p { grid-column: 1 / -1; grid-row: 2; margin: 0; color: var(--secondary-text); font-size: var(--font-body); line-height: 1.65; }
+@media (max-width: 1100px) {
+  .audience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .audience-grid { grid-template-columns: 1fr; gap: var(--card-gap); }
+  .audience-card { grid-template-columns: 50px minmax(0, 1fr); column-gap: 14px; row-gap: 14px; min-height: 0; padding: var(--card-padding); }
+  .benefit-icon { width: 50px; height: 50px; margin: 0; }
+  .benefit-icon-svg { width: 34px; height: 34px; }
+}
+
+/* Профіль автора: фото окремо, текст ліворуч; мобільний порядок: заголовок, фото, текст. */
+
+/* Карусель реальних скриншотів відгуків */
+#testimonials { background: var(--surface); }
+#testimonials .section-header { margin-bottom: 30px; }
+.review-carousel { width: 100%; max-width: 660px; margin-inline: auto; }
+.review-carousel-viewport {
+  width: 100%;
+  min-height: 180px;
+  overflow: hidden;
+  outline-offset: 5px;
+  transition: height .28s ease;
+}
+.review-carousel-track {
+  display: flex;
+  align-items: flex-start;
+  height: auto;
+  will-change: transform;
+  transition: transform .32s ease;
+}
+.review-carousel-slide {
+  display: flex;
+  flex: 0 0 100%;
+  justify-content: center;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 0 5px 8px;
+}
+.review-carousel-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 560px;
+  object-fit: contain;
+  border-radius: 20px;
+  box-shadow: 0 7px 22px rgba(38,38,38,.09);
+}
+.review-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 16px;
+}
+.review-carousel-arrow {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid #dbdcdd;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--graphite);
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.review-carousel-arrow:hover { background: #fff3e8; border-color: var(--accent); transform: translateY(-2px); }
+.review-carousel-arrow svg { width: 20px; height: 20px; }
+.review-carousel-dots { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.review-carousel-dot {
+  display: block;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #bfc1c2;
+  cursor: pointer;
+  transition: width .2s ease, background-color .2s ease;
+}
+.review-carousel-dot[aria-current="true"] { width: 27px; border-radius: 10px; background: var(--accent); }
+.review-carousel-status { margin: 9px 0 0; color: var(--secondary-text); text-align: center; font-size: 13px; line-height: 1.5; }
+@media (max-width: 760px) {
+  .review-carousel { max-width: 100%; }
+  .review-carousel-viewport { min-height: 160px; }
+  .review-carousel-slide { padding-inline: 2px; }
+  .review-carousel-image { max-height: 540px; border-radius: 18px; }
+  .review-carousel-controls { gap: 18px; margin-top: 10px; }
+  .review-carousel-arrow { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .review-carousel-viewport, .review-carousel-track, .review-carousel-arrow, .review-carousel-dot { transition: none !important; }
+}
+/* FAQ */
+#faq { background: var(--surface); }
+.faq-wrap { max-width: 980px; }
+.faq-list { padding: 8px 32px; border-radius: var(--radius-panel); background: var(--graphite); color: var(--white); }
+.faq-item { border-bottom: 1px solid var(--divider-dark); }
+.faq-item:last-child { border-bottom: 0; }
+.faq-question { display: flex; align-items: center; justify-content: space-between; gap: 20px; width: 100%; padding: 25px 0; list-style: none; cursor: pointer; color: var(--white); font-size: 19px; font-weight: 700; line-height: 1.4; letter-spacing: -.015em; }
+.faq-question::-webkit-details-marker { display: none; }
+.faq-question::marker { content: ''; }
+.faq-icon { position: relative; display: grid; flex: 0 0 36px; place-items: center; width: 36px; height: 36px; border: 1px solid #aaa; border-radius: 50%; color: var(--white); font-size: 0; line-height: 0; transition: transform .2s ease, background-color .2s ease; }
+/* Geometric plus/cross: remains centered regardless of font metrics */
+.faq-icon::before, .faq-icon::after { position: absolute; top: 50%; left: 50%; background: currentColor; border-radius: 2px; content: ''; transform: translate(-50%, -50%); }
+.faq-icon::before { width: 12px; height: 2px; }
+.faq-icon::after { width: 2px; height: 12px; }
+.faq-item[open] .faq-icon { transform: rotate(45deg); border-color: var(--accent-bright); background: var(--accent-bright); }
+.faq-answer { max-width: 830px; padding: 0 56px 26px 0; color: var(--text-on-dark); font-size: var(--font-body); line-height: 1.65; }
+
+/* Завершальний екран */
+.final { position: relative; overflow: hidden; padding: var(--section-spacing) 0; background: var(--white); color: var(--graphite); }
+.final-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: center; gap: clamp(30px, 5vw, 75px); }
+.final h2 { max-width: 760px; margin: 0 0 24px; font-size: clamp(36px, 4.5vw, 60px); }
+.final p { margin: 0 0 22px; font-size: 20px; line-height: 1.65; color: var(--secondary-text); }
+.final-strong { font-size: 17px; line-height: 1.65; font-weight: 700; }
+.final-cta { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 20px; min-width: 0; }
+.final-cta p { margin: 0; color: var(--secondary-text); font-size: 14px; line-height: 1.6; }
+footer { padding: 30px 0; background: var(--graphite); color: var(--text-on-dark); font-size: 13px; line-height: 1.5; }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.footer-inner a { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Планшет */
+@media (max-width: 1100px) {
+  .consult-steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 960px) {
+  /* У довгого заголовка — одно-колонкова композиція вже на планшеті. */
+  .hero { padding: 40px 0 54px; }
+  .hero-inner { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .hero-copy { width: 100%; text-align: center; }
+  .hero .eyebrow { max-width: 620px; margin-inline: auto; }
+  /* Довгий H1: Manrope ExtraBold як у референсі, плавний масштаб для 320–960px. */
+  .hero h1 { max-width: 740px; margin: 20px auto 22px; font-size: clamp(36px, calc(21px + 4vw), 58px); }
+  .hero-lead { margin-inline: auto; text-align: center; }
+  .hero-art { width: min(100%, 420px); margin: 24px auto 0; align-self: center; }
+  .hero-art picture { max-width: 360px; }
+  .hero-action { width: 340px; max-width: 100%; margin: 18px auto 0; align-self: center; }
+  #situations .situations-grid { grid-template-columns: 1fr; }
+  .situation-card:last-child { grid-column: auto; }
+  .final-inner { grid-template-columns: 1fr; }
+  .final-cta { align-items: flex-start; }
+}
+/* Телефон: ті самі ваги шрифту, без зменшення основного тексту */
+@media (max-width: 760px) {
+  :root {
+    --page-gutter: 20px;
+    --section-spacing: 58px;
+    --title-spacing: 30px;
+    --font-h1: clamp(36px, calc(21px + 4vw), 58px);
+    --font-h2: 30px;
+    --font-h3: 20px;
+    --card-padding: 22px;
+    --card-gap: 16px;
+  }
+  .hero { padding: 36px 0 50px; }
+  .hero .eyebrow { max-width: 380px; font-size: 10px; }
+  .hero h1 { max-width: 630px; margin: 18px auto 20px; }
+  .hero-lead { max-width: 530px; font-size: 17px; line-height: 1.55; }
+  .hero-art { width: min(100%, 390px); margin-top: 26px; }
+  .hero-art picture { max-width: 310px; }
+  .hero-action { width: 100%; max-width: 440px; margin-top: 16px; }
+  .cta, .hero .cta, .results-action .cta, .final .cta { width: 100%; max-width: 100%; }
+  .situation-card { grid-template-columns: 100px minmax(0, 1fr); gap: var(--card-gap); min-height: 0; padding: var(--card-padding); }
+  .situation-visual { width: 100px; height: 100px; border-radius: 14px; }
+  .result-item { grid-template-columns: 30px minmax(0, 1fr); gap: var(--card-gap); padding: var(--card-padding) 0; }
+  .result-icon { width: 29px; height: 29px; }
+  .consult-steps-grid { grid-template-columns: 1fr; }
+
+  .consult-step__media { border-radius: 12px; }
+  .consult-step__body { padding-top: 18px; }
+  .faq-list { padding: 6px 20px; border-radius: var(--radius-card); }
+
+  .faq-question { gap: 14px; padding: 22px 0; font-size: 17px; }
+  .faq-icon { flex-basis: 32px; width: 32px; height: 32px; font-size: 0; line-height: 0; }
+  .faq-answer { padding: 0 2px 24px 0; }
+  .final-inner { gap: 28px; }
+  .final h2 { font-size: var(--font-h2); }
+  .final p { font-size: 18px; }
+  .final-strong { font-size: 16px; }
+  .final-cta { width: 100%; }
+  .footer-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+@media (max-width: 370px) {
+  :root { --page-gutter: 16px; --card-padding: 16px; --card-gap: 14px; }
+  .hero-art picture { max-width: 270px; }
+  .situation-card { grid-template-columns: 84px minmax(0, 1fr); gap: var(--card-gap); padding: var(--card-padding); }
+  .situation-visual { width: 84px; height: 84px; }
+  .cta { gap: 5px; padding-inline: 8px; font-size: 16px; }
+  .cta-arrow { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+
+/* Floating outcome cards: anchored to the photo, no distraction from the portrait. */
+.hero-art .hero-note {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: min(220px, 52%);
+  padding: 13px 15px;
+  border-radius: 17px;
+  box-shadow: 0 15px 35px rgba(66, 34, 15, .19), 0 3px 9px rgba(66, 34, 15, .12);
+  font-family: var(--font);
+  text-align: left;
+  line-height: 1.18;
+  transform: translateZ(0);
+}
+.hero-note__icon {
+  display: grid;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 12px;
+}
+.hero-note__words { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.hero-note__words strong { font-size: 14px; font-weight: 800; line-height: 1.18; letter-spacing: -.015em; white-space: nowrap; }
+.hero-note__caption { font-size: 10px; font-weight: 600; line-height: 1.25; white-space: nowrap; opacity: .72; }
+.hero-art .hero-note--plan {
+  top: 34%;
+  right: -5%;
+  color: #262626;
+  background: #fffaf5;
+  border: 1px solid rgba(255, 255, 255, .82);
+  transform: rotate(4deg);
+}
+.hero-note--plan .hero-note__icon { background: #fbe3ce; color: #b34e10; }
+.hero-art .hero-note--income {
+  bottom: 11%;
+  left: -6%;
+  color: #fff;
+  background: #292827;
+  border: 1px solid rgba(255, 255, 255, .24);
+  transform: rotate(-4deg);
+}
+.hero-note--income .hero-note__icon { background: #46392c; color: #ffc18e; }
+@media (max-width: 960px) {
+  .hero-art .hero-note--plan { right: -2%; top: 34%; }
+  .hero-art .hero-note--income { left: -1%; bottom: 10%; }
+}
+@media (max-width: 760px) {
+  .hero-art .hero-note { gap: 8px; padding: 10px 11px; border-radius: 14px; max-width: 48%; }
+  .hero-note__icon { flex-basis: 32px; width: 32px; height: 32px; border-radius: 10px; }
+  .hero-note__icon svg { width: 20px; height: 20px; }
+  .hero-note__words strong { font-size: 12px; }
+  .hero-note__caption { font-size: 9px; }
+  .hero-art .hero-note--plan { right: -1%; top: 34%; }
+  .hero-art .hero-note--income { left: -1%; bottom: 10%; }
+}
+@media (max-width: 370px) {
+  .hero-art .hero-note { gap: 7px; padding: 8px 9px; border-radius: 12px; }
+  .hero-note__icon { flex-basis: 28px; width: 28px; height: 28px; }
+  .hero-note__icon svg { width: 18px; height: 18px; }
+  .hero-note__words strong { font-size: 11px; }
+  .hero-note__caption { font-size: 8px; }
+}
+
+/* Hero eyebrow: more prominent, with restrained graphite marker. */
+.hero .eyebrow {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 10px 17px;
+  border-radius: 11px;
+  background: #d8d8d8;
+  color: #1f1f1f;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  box-shadow: 0 5px 16px rgba(49, 25, 14, .10);
+}
+@media (max-width: 960px) {
+  .hero .eyebrow { margin-inline: auto; }
+}
+@media (max-width: 760px) {
+  .hero .eyebrow { font-size: 12px; padding: 10px 14px; letter-spacing: .055em; }
+}
+@media (max-width: 370px) {
+  .hero .eyebrow { font-size: 11px; padding: 10px 12px; letter-spacing: .04em; }
+}
+
+/* GitHub Pages release: first screen without photo; other blocks retain their approved design. */
+.hero--publication { padding: clamp(68px, 8vw, 108px) 0 clamp(68px, 8vw, 102px); }
+.hero--publication .hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    max-width: 1160px;
+    margin: 0 auto;
+}
+.hero--publication .hero-copy {
+    width: 100%;
+    max-width: 990px;
+    text-align: center;
+    align-self: center;
+}
+.hero--publication .hero .eyebrow,
+.hero--publication .hero-copy > .eyebrow { margin: 0 auto; }
+.hero--publication h1 {
+    max-width: 940px;
+    margin: 27px auto 23px;
+    font-size: clamp(48px, 5.05vw, 75px);
+    line-height: 1.085;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+}
+.hero--publication .hero-lead {
+    max-width: 780px;
+    margin: 0 auto;
+    font-size: clamp(19px, 2.0vw, 24px);
+    line-height: 1.45;
+    font-weight: 500;
+}
+.hero--publication .release-benefits {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    list-style: none;
+    margin: 30px 0 0;
+    padding: 0;
+}
+.hero--publication .release-benefits li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 13px 19px;
+    border: 1px solid rgba(255,255,255,.27);
+    border-radius: 999px;
+    background: rgba(255,255,255,.12);
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-align: center;
+}
+.hero--publication .release-benefits li::before {
+    content: "";
+    display: block;
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 0 rgba(255,255,255,.45);
+    animation: heroPulse 1.7s ease-in-out infinite;
+}
+@keyframes heroPulse {
+  0%, 100% { transform: scale(1); opacity: .95; box-shadow: 0 0 0 0 rgba(255,255,255,.30); }
+  50% { transform: scale(1.55); opacity: 1; box-shadow: 0 0 0 7px rgba(255,255,255,0); }
+}
+.hero--publication .hero-action {
+    align-self: center;
+    margin-top: 34px;
+}
+.hero--publication .hero .eyebrow { white-space: normal; }
+@media (max-width: 960px) {
+  .hero--publication { padding: 58px 0 72px; }
+  .hero--publication h1 { font-size: clamp(42px, 7.1vw, 63px); }
+}
+@media (max-width: 760px) {
+  .hero--publication { padding: 48px 0 62px; }
+  .hero--publication h1 {
+      max-width: 560px;
+      margin: 24px auto 19px;
+      font-size: clamp(35px, 9vw, 49px);
+      line-height: 1.085;
+      letter-spacing: -.03em;
+  }
+  .hero--publication .hero-lead { font-size: clamp(17px, 4.6vw, 20px); }
+  .hero--publication .release-benefits { gap: 9px; margin-top: 24px; }
+  .hero--publication .release-benefits li {
+      width: 100%;
+      justify-content: center;
+      min-height: 49px;
+      font-size: 15px;
+      padding: 11px 16px;
+      white-space: normal;
+      text-align: center;
+  }
+  .hero--publication .hero-action { margin-top: 26px; }
+}
+@media (max-width: 370px) {
+  .hero--publication h1 { font-size: clamp(32px, 9vw, 36px); }
+  .hero--publication .release-benefits li { font-size: 14px; }
+}
+
+
+/* Consultation conversion improvements — no changes to approved palette or font */
+.hero--publication .hero-action { display:flex; flex-direction:column; align-items:center; gap:13px; }
+.hero--publication .hero-action .hero-secondary-cta { display:inline-flex; align-items:center; justify-content:center; min-height:36px; padding:4px 12px; color:#fff; font-size:15px; font-weight:700; text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:1px; }
+.hero-secondary-cta:hover { text-decoration-thickness:2px; }
+.consult-sticky { position:fixed; z-index:110; left:50%; bottom:max(18px,env(safe-area-inset-bottom)); display:flex; flex-direction:column; align-items:center; transform:translate(-50%,28px); opacity:0; visibility:hidden; pointer-events:none; transition:opacity .32s ease, transform .32s ease, visibility .32s ease; }
+.consult-sticky.is-visible { opacity:1; visibility:visible; transform:translate(-50%,0); pointer-events:auto; }
+.consult-sticky__label { position:relative; z-index:2; background:var(--hero-orange); color:#fff; border:1px solid #fff5; padding:4px 16px; border-radius:50px; font-size:10px; font-weight:800; letter-spacing:.09em; margin-bottom:-8px; box-shadow:0 3px 12px #0002; }
+.consult-sticky__button { min-height:57px; border:1px solid #ffffff30; border-radius:50px; padding:18px 32px; font-size:16px; font-weight:700; white-space:nowrap; color:#fff; background:var(--graphite); box-shadow:0 12px 34px #0004; transition:background .2s ease, transform .2s ease,box-shadow .2s ease; }
+.consult-sticky__button:hover { background:#414141; transform:translateY(-2px);box-shadow:0 13px 36px #0005; }
+.consult-sticky__button span { font-size:19px; margin-left:4px; }
+@media(max-width:760px){.consult-sticky {bottom:max(12px,env(safe-area-inset-bottom));width:min(calc(100% - 32px),430px)}.consult-sticky__button{width:100%;font-size:15px;padding:15px 20px;min-height:54px}.hero--publication .hero-action{gap:12px}.hero--publication .hero-action .hero-secondary-cta{font-size:14px}}
+@media (prefers-reduced-motion:no-preference) { .js-reveal .consult-reveal {opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.16,1,.3,1)} .js-reveal .consult-reveal.is-visible{opacity:1;transform:none} }
+.situation-card,.audience-card,.consult-step,.result-item {transition:box-shadow .3s ease,transform .3s ease;}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) { .situation-card:hover,.audience-card:hover,.consult-step:hover {transform:translateY(-3px);box-shadow:0 16px 32px #26262615;} }
+.review-carousel-image[role="button"] {cursor:zoom-in;}
+.review-carousel-image[role="button"]:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+
+/* Quiz — faithful source flow, adapted to Arial / orange / graphite design */
+.qov { position:fixed;inset:0;z-index:200;background:#17171780;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility .25s ease; }
+.qov.open {opacity:1;visibility:visible;pointer-events:auto}
+.qm{box-sizing:border-box;background:var(--surface);color:var(--graphite);border:1px solid #ddd;border-radius:28px;max-width:640px;width:100%;max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;padding:34px;position:relative;transform:translateY(14px) scale(.985);transition:transform .25s ease;box-shadow:0 26px 90px #0003;scrollbar-width:thin;}
+.qov.open .qm {transform:none}
+.qx{position:absolute;right:14px;top:14px;width:40px;height:40px;border:1px solid #ddd;border-radius:50%;background:#fff;color:var(--graphite);display:grid;place-items:center;font-size:24px;line-height:1;cursor:pointer;z-index:12}
+.qh{padding:4px 26px;text-align:center;margin-bottom:18px}
+.qh h2{font-family:Arial,sans-serif;font-size:29px;font-weight:800;line-height:1.15;margin:0}
+.qh .ai{color:var(--accent);font-style:normal}
+.qh p{font-size:15px;line-height:1.5;color:var(--secondary-text);margin:10px 0 0}
+.qh.compact{display:none}
+.qprog{display:flex;justify-content:center;gap:6px;margin:14px auto 28px;max-width:360px}
+.qp{height:5px;border-radius:5px;flex:1;background:#d4d4d4;transition:background .2s ease,flex .2s ease}
+.qp.on{flex:1.35;background:var(--accent)}.qp.done{background:var(--graphite)}
+.qs{display:none;flex-direction:column;align-items:stretch}.qs.on{display:flex;animation:consult-step-in .28s ease both}
+@keyframes consult-step-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.qstep-label{margin:0 0 12px;text-align:center;font-size:12px;color:var(--secondary-text);font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.qm h3.qq{font-size:clamp(20px,3.7vw,27px);font-weight:800;line-height:1.3;letter-spacing:-.025em;color:var(--graphite);margin:0 0 22px;text-align:center}
+.qhint,.qintro{font-size:15px;line-height:1.55;text-align:center;color:var(--secondary-text);margin:0 0 18px}
+.qog{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.qog-1col{grid-template-columns:1fr}
+.qo{font-family:Arial,sans-serif;text-align:left;min-height:68px;background:#fff;color:var(--graphite);border:1.5px solid #ddd;border-radius:15px;padding:12px 14px;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease;}
+.qo:hover,.qo.sel{border-color:var(--accent);background:#fff1e7}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.qo:hover{transform:translateY(-2px)}}
+.qoi{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;background:#fff0e4;color:var(--accent);border-radius:12px}
+.qoi svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.7;fill:none}
+.qo.sel .qoi{background:var(--hero-orange);color:white}
+.qf{width:100%;margin:0 auto}.qf-g{margin-bottom:12px}.qf-g input,.qf-g textarea{display:block;box-sizing:border-box;width:100%;font-family:Arial,sans-serif;font-size:16px;font-weight:400;background:#fff;color:var(--graphite);border:1.5px solid #cfcfcf;border-radius:14px;padding:15px 17px;line-height:1.45;outline:none}
+.qf-g textarea{min-height:122px;resize:vertical}.qf-g input:focus,.qf-g textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #c653081b}
+.qf-g input::placeholder,.qf-g textarea::placeholder{color:#777}
+.qm .btn{font-family:Arial,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:15px 22px;border:0;border-radius:50px;text-decoration:none;cursor:pointer;font-weight:700;font-size:16px;line-height:1.25;transition:background .2s ease,transform .2s ease;}
+.qm .btn svg{width:18px;height:18px;flex:0 0 18px}.qm .btn-p{background:var(--graphite);color:#fff}.qm .btn-p:hover{background:#444}.qm .btn-gh{color:var(--graphite);background:#fff;border:1px solid #d7d7d7}.qm .btn-gh:hover{background:#f8f8f8}
+.qf .btn{width:100%}
+.qnav{margin-top:16px}.qback{font-family:Arial,sans-serif;background:none;border:0;display:flex;align-items:center;gap:7px;color:var(--secondary-text);font-size:14px;font-weight:700;padding:8px 0;cursor:pointer}
+.qback:hover{color:var(--accent)}.qback svg{width:17px;height:17px}
+.qsmall{font-size:13px;color:var(--secondary-text);line-height:1.5;margin:8px 0 16px}
+.qgift,.qok{display:flex;flex-direction:column;align-items:center;text-align:center}
+.qgift-ico,.qok-ico{display:grid;place-items:center;width:70px;height:70px;border-radius:50%;background:#fff0e4;color:var(--accent);margin:0 0 20px}.qgift-ico svg,.qok-ico svg{width:33px;height:33px;stroke:currentColor;stroke-width:2;fill:none}
+.qgift h3,.qok h3{font-size:25px;font-weight:800;line-height:1.25;margin:0 0 12px;letter-spacing:-.02em}
+.qgift p,.qok p{font-size:16px;line-height:1.6;color:var(--secondary-text);margin:0 0 24px}
+.qgift .btn,.qok .btn{width:100%}.qok .btn-gh{margin:0 0 10px}
+.msg-preview{width:100%;min-height:125px;margin:0 0 14px;resize:vertical;border:1px solid #ddd;border-radius:14px;background:#fff;color:var(--graphite);padding:14px;font-size:14px;font-family:Arial,sans-serif;line-height:1.4}
+.qstatus{font-size:13px;min-height:19px;color:var(--secondary-text);line-height:1.5;margin:10px 0 0}
+@media(max-width:760px){.qov{align-items:flex-end;padding:0}.qm{border-radius:26px 26px 0 0;max-width:100%;max-height:93dvh;padding:26px 18px max(24px,env(safe-area-inset-bottom))}.qh{padding:0 48px 0 0;text-align:left}.qh h2{font-size:24px;max-width:295px}.qh p{font-size:14px}.qprog{margin:14px 0 20px;max-width:none}.qog{grid-template-columns:1fr}.qo{min-height:58px;padding:10px 13px;font-size:15px}.qoi{width:37px;height:37px;flex-basis:37px}.qm h3.qq{font-size:21px}.qgift h3,.qok h3{font-size:23px}.qgift p,.qok p{font-size:15px}}
+
+/* Enlarged real screenshot viewing */
+.consult-lightbox{position:fixed;inset:0;z-index:250;display:flex;align-items:center;justify-content:center;background:#0b0b0be6;padding:18px;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .2s ease,visibility .2s ease}
+.consult-lightbox.open{visibility:visible;opacity:1;pointer-events:auto}
+.consult-lightbox img{display:block;max-width:min(100%,830px);max-height:90dvh;object-fit:contain;border-radius:14px;background:#fff}
+.consult-lightbox button{position:absolute;display:grid;place-items:center;border:1px solid #ddd;border-radius:50%;background:#fff;color:#262626;width:44px;height:44px;cursor:pointer;font-size:28px;line-height:1;box-shadow:0 4px 20px #0003}
+.consult-lightbox__close{top:16px;right:16px}.consult-lightbox__prev{left:18px;top:50%}.consult-lightbox__next{right:18px;top:50%}.consult-lightbox__count{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:white;font-size:13px;font-weight:700}
+@media(max-width:760px){.consult-lightbox{padding:12px}.consult-lightbox img{max-height:82dvh}.consult-lightbox__prev,.consult-lightbox__next{top:auto!important;bottom:12px;}.consult-lightbox__close{top:12px;right:12px}}
+@media(prefers-reduced-motion:reduce){.consult-sticky,.qov,.qm,.qs,.qo,.consult-lightbox,.consult-reveal{transition:none!important;animation:none!important;transform:none!important}}
+
+.qgift-bonus{display:block;margin-top:12px;color:var(--graphite);font-weight:700}.qgift h3{max-width:520px}.qgift p{max-width:500px}
+
+.qgift .qgift-decline{font-size:clamp(17px,2.4vw,20px);line-height:1.5;font-weight:700;color:var(--graphite);max-width:520px;margin:0 auto 12px}
+
+/* Clean hero typography: stronger heading, without outlines or shadows */
+.hero--publication h1 {
+  font-weight: 800;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+  letter-spacing: .006em;
+  line-height: 1.08;
+  max-width: 970px;
+}
+
+@media (max-width: 760px) {
+  .hero--publication h1 {
+    letter-spacing: .004em;
+    line-height: 1.11;
+  }
+}
+
+/* Thank-you state and Telegram fallback. */
+.qok .qok-fallback{font-size:13px;line-height:1.5;color:#626262;margin:17px auto 4px;max-width:420px}
+.qok #personalLink{margin-top:13px}
+
+/* Оновлення двох блоків: 4 етапи консультації і 4 результати */
+#process .consult-steps-grid {grid-template-columns: repeat(2, minmax(0,1fr));}
+#process .consult-step__body {gap:10px;}
+#process .consult-step__title {font-size:15px;font-weight:800;letter-spacing:.04em;}
+#process .consult-step__body h3 {margin:0;font-size:clamp(19px,2vw,24px);font-weight:800;line-height:1.27;letter-spacing:-.02em;color:var(--graphite);}
+#audience .audience-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+#audience .audience-card {min-height:220px;}
+#audience .benefit-icon-svg {width:32px;height:32px;}
+@media (max-width:760px) {
+ #process .consult-steps-grid, #audience .audience-grid {grid-template-columns:1fr;}
+ #process .consult-step__body h3 {font-size:21px;}
+ #audience .audience-card {min-height:0;}
+}
+
+/* Підзаголовок результату консультації */
+.results-subheading { margin: 16px 0 0; max-width: 850px; font-size: clamp(21px, 2.5vw, 29px); font-weight: 600; line-height: 1.32; letter-spacing: -.015em; color: var(--graphite); }
+
+/* Профіль: фото без плашки, зменшено на ~30%; на мобільних — після спеціалізації */
+#about {
+  background: var(--graphite);
+  color: var(--white);
+  border-radius: var(--radius-section);
+  overflow: hidden;
+}
+#about .about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(220px, .7fr);
+  grid-template-rows: auto auto auto auto;
+  column-gap: clamp(32px, 5vw, 72px);
+  row-gap: 0;
+  align-items: start;
+  text-align: left;
+}
+#about .about-heading {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0 0 20px;
+  width: 100%;
+  max-width: none;
+  text-align: left;
+}
+#about .about-heading h2 {
+  margin: 0;
+  color: #fff;
+  font-size: var(--font-h2);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+}
+#about .about-copy { display: contents; }
+#about .about-name {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0 0 12px;
+  color: #fff;
+  font-size: clamp(30px, 3vw, 42px);
+  font-weight: 800;
+  line-height: 1.17;
+  letter-spacing: -.025em;
+  text-align: left;
+}
+#about .about-role {
+  grid-column: 1;
+  grid-row: 3;
+  margin: 0 0 22px;
+  max-width: none;
+  color: #ffc096;
+  font-size: clamp(17px, 1.55vw, 19px);
+  line-height: 1.45;
+  font-weight: 700;
+  text-align: left;
+}
+#about .about-image {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  justify-self: center;
+  align-self: center;
+  display: block;
+  width: 100%;
+  max-width: 320px; /* раніше 455px */
+  min-width: 0;
+  height: auto;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  position: static;
+  transform: none;
+  aspect-ratio: auto;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+#about .about-image img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center bottom;
+  border-radius: 0;
+}
+#about .about-description {
+  grid-column: 1;
+  grid-row: 4;
+  max-width: none;
+  margin: 0;
+  min-width: 0;
+  text-align: left;
+}
+#about .about-description p,
+#about .about-description p:first-child {
+  margin: 0 0 var(--paragraph-spacing);
+  color: var(--text-on-dark);
+  font-size: var(--font-body);
+  font-weight: 400;
+  line-height: 1.65;
+  text-align: left;
+}
+#about .about-description p:last-child { margin-bottom: 0; }
+@media (max-width: 900px) and (min-width: 761px) {
+  #about .about-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(175px, .62fr);
+    column-gap: 24px;
+  }
+  #about .about-image { max-width: 238px; } /* раніше 340px */
+}
+@media (max-width: 760px) {
+  #about { border-radius: var(--radius-panel); }
+  #about .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto auto;
+    column-gap: 0;
+    row-gap: 0;
+    text-align: left;
+  }
+  #about .about-heading { grid-column: 1; grid-row: 1; margin: 0 0 22px; }
+  #about .about-heading h2 { font-size: clamp(32px, 8vw, 44px); }
+  #about .about-name {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: clamp(27px, 6.7vw, 34px);
+    margin-bottom: 12px;
+  }
+  #about .about-role {
+    grid-column: 1;
+    grid-row: 3;
+    font-size: 17px;
+    margin-bottom: 14px;
+  }
+  #about .about-image {
+    grid-column: 1;
+    grid-row: 4;
+    justify-self: center;
+    align-self: start;
+    width: min(100%, 238px); /* раніше 340px */
+    max-width: 238px;
+    margin: 0 auto 22px;
+  }
+  #about .about-description {
+    grid-column: 1;
+    grid-row: 5;
+  }
+  #about .about-description p,
+  #about .about-description p:first-child { font-size: 16px; }
+}
+@media (max-width: 370px) {
+  #about .about-heading { margin-bottom: 18px; }
+  #about .about-image { width: min(100%, 214px); max-width: 214px; margin-bottom: 18px; }
+}
+
+
+/* Повернення портрета з піджаком та компактної подачі блоку автора */
+#about .about-image {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  max-width: 300px;
+  border-radius: 22px;
+  background: transparent;
+}
+#about .about-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+  border-radius: 0;
+}
+@media (max-width: 900px) and (min-width: 761px) {
+  #about .about-image { max-width: 238px; }
+}
+@media (max-width: 760px) {
+  #about .about-image {
+    justify-self: start;
+    width: 184px;
+    max-width: min(184px, 100%);
+    margin: 8px 0 24px;
+    border-radius: 20px;
+  }
+}
+@media (max-width: 370px) {
+  #about .about-image { width: 184px; max-width: min(184px, 100%); }
+}
+/* Hero benefits width fix */
+
+/* Hero benefits: the pill group never exceeds the hero CTA width. */
+.hero--publication .release-benefits {
+  box-sizing: border-box;
+  width: 340px;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+.hero--publication .release-benefits li {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  flex-shrink: 0;
+  white-space: normal;
+  text-align: center;
+}
+@media (max-width: 760px) {
+  .hero--publication .release-benefits {
+    width: 100%;
+    max-width: 440px;
+  }
+}
+
+/* Hero: restrained benefit pills — visually secondary to the main conversion CTA */
+.hero--publication .release-benefits {
+  gap: 8px;
+  margin-top: 22px;
+}
+.hero--publication .release-benefits li {
+  min-height: 40px;
+  padding: 8px 14px;
+  gap: 9px;
+  font-size: 14px;
+  line-height: 1.25;
+  font-weight: 600;
+  background: rgba(255,255,255,.075);
+  border-color: rgba(255,255,255,.22);
+}
+.hero--publication .release-benefits li::before {
+  width: 6px;
+  height: 6px;
+  flex-basis: 6px;
+  animation-duration: 2.1s;
+}
+.hero--publication .hero-action { margin-top: 25px; }
+@media (max-width: 760px) {
+  .hero--publication .release-benefits { gap: 8px; margin-top: 21px; }
+  .hero--publication .release-benefits li {
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 13px;
+    justify-content: center;
+  }
+  .hero--publication .hero-action { margin-top: 24px; }
+}
+@media (max-width: 370px) {
+  .hero--publication .release-benefits li { font-size: 12.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero--publication .release-benefits li::before { animation: none; }
+}
+</style>
+<!-- Аналітика зі стартового шаблону. Перед запуском перевірте, що ідентифікатори належать цьому проєкту. -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-E10W9QXMZH"></script>
+<script>
+    window.dataLayer=window.dataLayer||[];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js',new Date());
+    gtag('config','G-E10W9QXMZH');
+  </script>
+<script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init','1120638310600804');fbq('track','PageView');
+  </script>
+<meta content="Безкоштовна консультація для експертів: визначимо, як залучати клієнтів, побудувати систему продажів і розрахувати потенційний дохід. План дій на 30 днів." name="description"/><meta content="index, follow" name="robots"/><link href="https://my.leart.site/consultation/" rel="canonical"/><link href="assets/icons/favicon.ico" rel="icon"/><link href="assets/icons/apple-touch-icon.png" rel="apple-touch-icon"/><meta content="website" property="og:type"/><meta content="uk_UA" property="og:locale"/><meta content="Артем Мариненко" property="og:site_name"/><meta content="https://my.leart.site/consultation/" property="og:url"/><meta content="Як перетворити свою експертність на стабільне джерело доходу?" property="og:title"/><meta content="Безкоштовна консультація. Розрахунок потенційного доходу, три пріоритетні дії та план на 30 днів." property="og:description"/><meta content="https://my.leart.site/consultation/assets/og-preview.jpg" property="og:image"/><meta content="https://my.leart.site/consultation/assets/og-preview.jpg" property="og:image:secure_url"/><meta content="image/jpeg" property="og:image:type"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="Безкоштовна консультація Артема Мариненка щодо продажів онлайн-продукту" property="og:image:alt"/><meta content="summary_large_image" name="twitter:card"/><meta content="Як перетворити свою експертність на стабільне джерело доходу?" name="twitter:title"/><meta content="Безкоштовна консультація. Покроковий план, розрахунок доходу та Три пріоритетні дії." name="twitter:description"/><meta content="https://my.leart.site/consultation/assets/og-preview.jpg" name="twitter:image"/></head>
+<body><div aria-hidden="true" class="consult-sticky" id="consult-sticky">
+<span class="consult-sticky__label">БЕЗКОШТОВНО</span>
+<button aria-controls="qov" aria-haspopup="dialog" class="consult-sticky__button" id="consult-sticky-button" type="button">Записатися на консультацію <span aria-hidden="true">→</span></button>
+</div>
+<noscript><img alt="" height="1" src="https://www.facebook.com/tr?id=1120638310600804&amp;ev=PageView&amp;noscript=1" style="display:none" width="1"/></noscript>
+<main>
+<!-- Блок 1: Перший екран -->
+<section aria-labelledby="hero-title" class="hero hero--publication">
+<div class="container hero-inner">
+<div class="hero-copy">
+<span class="eyebrow">БЕЗКОШТОВНА КОНСУЛЬТАЦІЯ</span>
+<h1 id="hero-title">Як перетворити свою експертність на стабільне джерело доходу?</h1>
+<p class="hero-lead">За одну консультацію визначимо, як залучати клієнтів і побудувати систему продажів вашого продукту</p>
+<ul aria-label="Що отримаєте на консультації" class="release-benefits"><li>Розрахунок потенційного доходу</li><li>Три пріоритетні дії для старту</li><li>Покроковий план на 30 днів</li></ul></div>
+<div class="hero-action"><a aria-controls="qov" aria-haspopup="dialog" class="cta" data-cta="hero" data-open-quiz="true" href="https://t.me/m/dTPr_gE0MzJi" rel="noopener noreferrer" target="_blank">Записатися безкоштовно <span aria-hidden="true" class="cta-arrow">→</span></a></div>
+</div>
+</section>
+<!-- Блок 2: Результати консультації -->
+<section aria-labelledby="results-title" class="section section--white" id="results">
+<div class="container">
+<div class="section-header consult-reveal"><h2 class="section-title" id="results-title">Результат консультації</h2><h3 class="results-subheading">За одну зустріч отримаєте зрозумілу картину, що робити далі</h3></div>
+<div class="results-list"><article class="result-item consult-reveal"><div aria-hidden="true" class="result-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="10.6" cy="10.6" r="6.6"></circle><path d="m15.5 15.5 5 5M8 10.6l1.8 1.8 3.2-3.3"></path></svg></div><div class="result-content"><h3>Аналіз поточних продажів</h3><p>Визначимо, що вже працює у вашому бізнесі та що заважає залучати більше клієнтів</p></div></article><article class="result-item consult-reveal"><div aria-hidden="true" class="result-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="5" cy="9" r="2.3"></circle><circle cx="17.5" cy="5" r="2.3"></circle><circle cx="17.5" cy="18.5" r="2.3"></circle><path d="m7.2 8.3 8.1-2.6M6.8 10.7l8.8 6.4"></path></svg></div><div class="result-content"><h3>Персональну стратегію</h3><p>Оберемо, як краще розвивати продажі вашого продукту або створити новий на основі вашої експертності</p></div></article><article class="result-item consult-reveal"><div aria-hidden="true" class="result-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="m3.5 6.6 1.5 1.5 2.8-3M11 7h9M3.5 14 5 15.5l2.8-3M11 14.5h9M4 21h4M11 21h9"></path></svg></div><div class="result-content"><h3>План дій на тридцять днів</h3><p>Складемо покроковий план та визначимо три пріоритетні дії для його реалізації</p></div></article></div>
+<div class="results-action"><a aria-controls="qov" aria-haspopup="dialog" class="cta" data-cta="results" data-open-quiz="true" href="https://t.me/m/dTPr_gE0MzJi" rel="noopener noreferrer" target="_blank">Отримати покроковий план <span aria-hidden="true" class="cta-arrow">→</span></a></div>
+</div>
+</section>
+<!-- Блок 3: Ситуації -->
+<section aria-labelledby="situations-title" class="section" id="situations">
+<div class="container">
+<div class="section-header situations-header consult-reveal">
+<h2 class="section-title" id="situations-title">Персональна консультація для вас, якщо ви</h2>
+</div>
+<div class="situations-grid">
+
+<article class="situation-card consult-reveal">
+<div class="situation-visual"><img alt="Фахівчиня аналізує повідомлення на смартфоні" decoding="async" height="310" loading="lazy" src="assets/images/situation-01.webp" width="310"/></div>
+<div class="situation-text">
+<h3>Продажі залежать від активності в блозі</h3>
+<p>Заявки з’являються, коли ви активно ведете Instagram, але стабільного потоку клієнтів немає</p>
+</div>
+</article>
+<article class="situation-card consult-reveal">
+<div class="situation-visual"><img alt="Фахівець за робочим столом розмірковує над продажами" decoding="async" height="310" loading="lazy" src="assets/images/situation-02.webp" width="310"/></div>
+<div class="situation-text">
+<h3>Маєте продукт або ідею, але немає системи продажів</h3>
+<p>Не розумієте, як перевірити попит і побудувати шлях від першого контакту до покупки</p>
+</div>
+</article>
+<article class="situation-card consult-reveal">
+<div class="situation-visual"><img alt="Фахівчиня в окулярах оцінює складний вибір" decoding="async" height="310" loading="lazy" src="assets/images/situation-03.webp" width="310"/></div>
+<div class="situation-text">
+<h3>Не знаєте, які інструменти обрати</h3>
+<p>Реклама, лендинг, чат-бот чи вебінар? Не розумієте, що справді потрібно для продажу вашого продукту</p>
+</div>
+</article>
+<article class="situation-card consult-reveal">
+<div class="situation-visual"><img alt="Фахівчиня замислилася над планом дій" decoding="async" height="310" loading="lazy" src="assets/images/situation-04.webp" width="310"/></div>
+<div class="situation-text">
+<h3>Дієте без чіткого плану</h3>
+<p>Пробуєте різні способи просування, але не знаєте, на чому зосередитися, щоб збільшити продажі</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- Блок 4: Як проходить консультація -->
+<section aria-labelledby="process-title" class="section process-modern" id="process">
+<div class="container">
+<div class="section-header consult-reveal"><h2 class="section-title" id="process-title">Як проходить консультація</h2></div>
+<div class="consult-steps-grid">
+<article class="consult-step consult-reveal">
+<div class="consult-step__media"><img alt="Продукт або ідея" decoding="async" height="495" loading="eager" src="assets/images/process-01.webp" width="880"/></div>
+<div class="consult-step__body">
+<span class="consult-step__title">01</span>
+<h3>Аналіз поточної ситуації</h3>
+<p>Розберемо ваш продукт або ідею, цільову аудиторію та поточні способи залучення клієнтів. Визначимо, що заважає стабільним продажам</p>
+</div>
+</article>
+<article class="consult-step consult-reveal">
+<div class="consult-step__media"><img alt="Розрахунок фінансової моделі" decoding="async" height="495" loading="eager" src="assets/images/process-02.webp" width="880"/></div>
+<div class="consult-step__body">
+<span class="consult-step__title">02</span>
+<h3>Розрахунок фінансової моделі</h3>
+<p>Розрахуємо, скільки продажів, потенційних клієнтів та рекламного бюджету потрібно для досягнення вашої фінансової цілі</p>
+</div>
+</article>
+<article class="consult-step consult-reveal">
+<div class="consult-step__media"><img alt="Система продажів" decoding="async" height="495" loading="eager" src="assets/images/process-03.webp" width="880"/></div>
+<div class="consult-step__body">
+<span class="consult-step__title">03</span>
+<h3>Побудова системи продажів</h3>
+<p>Визначимо оптимальний шлях клієнта від знайомства з вашим продуктом до покупки. Підберемо необхідні інструменти та можливості автоматизації</p>
+</div>
+</article>
+<article class="consult-step consult-reveal">
+<div class="consult-step__media"><img alt="План дій на 30 днів" decoding="async" height="495" loading="eager" src="assets/images/process-04.webp" width="880"/></div>
+<div class="consult-step__body">
+<span class="consult-step__title">04</span>
+<h3>Персональний план дій</h3>
+<p>Сформуємо покроковий план на найближчі 30 днів та визначимо три пріоритетні дії, з яких варто почати</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- Блок 6: Експерт -->
+<section aria-labelledby="about-title" class="section" id="about">
+  <div class="container about-grid">
+    <div class="about-heading consult-reveal">
+      <h2 id="about-title">Хто проводить консультацію?</h2>
+    </div>
+    <div class="about-copy consult-reveal">
+      <h3 class="about-name">Артем Мариненко</h3>
+      <p class="about-role">Маркетолог, спеціаліст з автоматичних воронок продажів</p>
+      <div class="about-image consult-reveal">
+      <img alt="Артем Мариненко" width="1247" height="1247" loading="lazy" decoding="async" src="assets/images/artem.webp"/>
+    </div>
+      <div class="about-description">
+        <p>Реалізував понад 100 запусків за 2026 рік різних форматів: безкоштовних і платних вебінарів, онлайн-курсів, марафонів та воронок із лід-магнітами.</p>
+        <p>Спеціалізуюся на розробці маркетингових стратегій воронок продажів: від аналізу цільової аудиторії та побудови шляху клієнта до технічного впровадження, запуску й аналізу результатів.</p>
+        <p>Допомагаю експертам створювати системи продажів, у яких кожен інструмент працює на конкретний результат.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Блок: Відгуки -->
+<section aria-labelledby="testimonials-title" class="section" id="testimonials">
+<div class="container">
+<div class="section-header consult-reveal"><h2 class="section-title" id="testimonials-title">Відгуки після консультації</h2></div>
+<div aria-label="Карусель відгуків" class="review-carousel consult-reveal" id="reviews-carousel">
+<div aria-label="Відгуки клієнтів. Гортайте свайпом або стрілками" aria-roledescription="карусель" class="review-carousel-viewport" role="region" tabindex="0">
+<div class="review-carousel-track">
+<div aria-hidden="false" aria-label="1 з 4" aria-roledescription="слайд" class="review-carousel-slide" role="group"><img alt="Відгук після аудиту" aria-label="Збільшити відгук" class="review-carousel-image" decoding="async" height="551" loading="eager" role="button" src="assets/images/testimonial-01.webp" tabindex="0" width="501"/></div>
+<div aria-hidden="true" aria-label="2 з 4" aria-roledescription="слайд" class="review-carousel-slide" role="group"><img alt="Відгук після консультації" aria-label="Збільшити відгук" class="review-carousel-image" decoding="async" height="259" loading="lazy" role="button" src="assets/images/testimonial-02.webp" tabindex="0" width="502"/></div>
+<div aria-hidden="true" aria-label="3 з 4" aria-roledescription="слайд" class="review-carousel-slide" role="group"><img alt="Відгук після аудиту" aria-label="Збільшити відгук" class="review-carousel-image" decoding="async" height="330" loading="lazy" role="button" src="assets/images/testimonial-03.webp" tabindex="0" width="503"/></div>
+<div aria-hidden="true" aria-label="4 з 4" aria-roledescription="слайд" class="review-carousel-slide" role="group"><img alt="Відгук після аудиту" aria-label="Збільшити відгук" class="review-carousel-image" decoding="async" height="397" loading="lazy" role="button" src="assets/images/testimonial-04.webp" tabindex="0" width="502"/></div>
+</div>
+</div>
+<div class="review-carousel-controls">
+<button aria-label="Попередній відгук" class="review-carousel-arrow review-carousel-prev" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="m15 18-6-6 6-6"></path></svg>
+</button>
+<div aria-label="Оберіть відгук" class="review-carousel-dots" role="group">
+<button aria-current="true" aria-label="Показати відгук 1" class="review-carousel-dot" data-review-index="0" type="button"></button>
+<button aria-current="false" aria-label="Показати відгук 2" class="review-carousel-dot" data-review-index="1" type="button"></button>
+<button aria-current="false" aria-label="Показати відгук 3" class="review-carousel-dot" data-review-index="2" type="button"></button>
+<button aria-current="false" aria-label="Показати відгук 4" class="review-carousel-dot" data-review-index="3" type="button"></button>
+</div>
+<button aria-label="Наступний відгук" class="review-carousel-arrow review-carousel-next" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg>
+</button>
+</div>
+<p aria-atomic="true" aria-live="polite" class="review-carousel-status">Відгук 1 із 4</p>
+</div>
+</div>
+</section>
+<!-- Блок: Що ви отримаєте після консультації -->
+<section aria-labelledby="audience-title" class="section" id="audience">
+<div class="container">
+<div class="section-header consult-reveal"><h2 class="section-title" id="audience-title">Що ви отримаєте після консультації</h2></div>
+<div class="audience-grid">
+<article class="audience-card consult-reveal"><span class="benefit-icon" aria-hidden="true"><svg class="benefit-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h9l4 4v12H8z"/><path d="M17 4v5h4M11 13l2 2 4-4M11 19h7"/></svg></span><h3>Покроковий план на 30 днів</h3><p>Що потрібно зробити для побудови системи продажів</p></article>
+<article class="audience-card consult-reveal"><span class="benefit-icon" aria-hidden="true"><svg class="benefit-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M9 11h.01M15 11h.01M9 15h.01M15 15h.01M9 18h.01M15 18h.01"/></svg></span><h3>Розрахунок потенційного доходу</h3><p>Скільки потрібно клієнтів, продажів та рекламного бюджету для досягнення фінансової цілі</p></article>
+<article class="audience-card consult-reveal"><span class="benefit-icon" aria-hidden="true"><svg class="benefit-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><h3>Три пріоритетні дії</h3><p>На чому зосередитися вже зараз</p></article>
+<article class="audience-card consult-reveal"><span class="benefit-icon" aria-hidden="true"><svg class="benefit-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="7" height="6" rx="1.2"/><rect x="14.5" y="4" width="7" height="6" rx="1.2"/><rect x="8.5" y="15" width="7" height="6" rx="1.2"/><path d="M6 10v2h12v-2M12 12v3"/></svg></span><h3>Рекомендована система продажів</h3><p>Які інструменти потрібні саме для вашого продукту</p></article>
+</div>
+</div>
+</section>
+<!-- Блок 7: FAQ -->
+<section aria-labelledby="faq-title" class="section section--white" id="faq">
+<div class="container faq-wrap">
+<div class="section-header consult-reveal"><h2 class="section-title" id="faq-title">Часті запитання</h2></div>
+<div class="faq-list consult-reveal">
+<details class="faq-item"><summary class="faq-question"><span>Чому консультація безкоштовна?</span><span aria-hidden="true" class="faq-icon"></span></summary><div class="faq-answer">Ви отримуєте покроковий план дій для розвитку продажів, а я — можливість познайомитися з потенційним клієнтом, краще зрозуміти його завдання та оцінити, чи можу допомогти з реалізацією плану. Якщо побачимо сенс у співпраці, обговоримо її окремо — без жодних зобов’язань.</div></details>
+<details class="faq-item"><summary class="faq-question"><span>Чи буде консультація корисною, чи мені просто продаватимуть послуги?</span><span aria-hidden="true" class="faq-icon"></span></summary><div class="faq-answer">Це насамперед практичний розбір вашої ситуації. Ми визначимо, що може стримувати розвиток продажів, та складемо план із трьома пріоритетними діями, який ви зможете реалізувати самостійно. Жодних зобов'язань купувати немає.</div></details>
+<details class="faq-item"><summary class="faq-question"><span>У мене ще немає онлайн-продукту. Чи підійде мені консультація?</span><span aria-hidden="true" class="faq-icon"></span></summary><div class="faq-answer">Так, якщо ви вже маєте досвід роботи з клієнтами та допомагаєте їм отримувати результат. Розглянемо, як перетворити вашу експертність на онлайн-продукт.</div></details>
+<details class="faq-item"><summary class="faq-question"><span>Що потрібно підготувати до консультації?</span><span aria-hidden="true" class="faq-icon"></span></summary><div class="faq-answer">Інформацію про ваші послуги, продукти та поточні продажі. Якщо маєте статистику заявок і оплат, це допоможе зробити аналіз точнішим.</div></details>
+</div>
+</div>
+</section>
+<!-- Блок 8: Фінальний екран -->
+<section aria-labelledby="final-title" class="final" id="consultation">
+<div class="container final-inner">
+<div>
+<h2 id="final-title">Перетворіть вашу експертність на систему продажів</h2>
+<p>На безкоштовній консультації складемо персональний план на 30 днів для побудови системи регулярних продажів</p>
+</div>
+<div class="final-cta">
+<a aria-controls="qov" aria-haspopup="dialog" class="cta" data-cta="final" data-open-quiz="true" href="https://t.me/m/dTPr_gE0MzJi" rel="noopener noreferrer" target="_blank">Записатися безкоштовно <span aria-hidden="true" class="cta-arrow">→</span></a>
+</div>
+</div>
+</section>
+</main>
+<footer><div class="container footer-inner"><span>© <span id="year">2026</span> Артем Мариненко</span></div></footer>
+<script>document.getElementById('year').textContent=String(new Date().getFullYear());
+function consultationAnalytics(name,data){
+  if(typeof window.gtag==='function')window.gtag('event',name,data||{});
+  if(typeof window.fbq==='function' && ['consultation_quiz_start','consultation_quiz_complete'].includes(name))window.fbq('trackCustom',name,data||{});
+}
+document.querySelectorAll('[data-open-quiz]').forEach(function(btn){
+ btn.addEventListener('click',function(e){e.preventDefault();window.openQ(btn.getAttribute('data-cta')||'unknown');});
+});</script>
+<script>
+(function(){
+  var carousel = document.getElementById('reviews-carousel');
+  if (!carousel) return;
+  var viewport = carousel.querySelector('.review-carousel-viewport');
+  var track = carousel.querySelector('.review-carousel-track');
+  var slides = Array.from(carousel.querySelectorAll('.review-carousel-slide'));
+  var dots = Array.from(carousel.querySelectorAll('.review-carousel-dot'));
+  var prev = carousel.querySelector('.review-carousel-prev');
+  var next = carousel.querySelector('.review-carousel-next');
+  var status = carousel.querySelector('.review-carousel-status');
+  var active = 0;
+  function fitHeight() {
+    var image = slides[active].querySelector('img');
+    if (!image.complete || !image.naturalWidth) return;
+    // Match visible screenshot height, rather than the tallest testimonial.
+    var height = Math.ceil(image.getBoundingClientRect().height) + 8;
+    if (height > 0) viewport.style.height = height + 'px';
+  }
+  function show(index) {
+    active = (index + slides.length) % slides.length;
+    track.style.transform = 'translate3d(-' + (active * 100) + '%, 0, 0)';
+    slides.forEach(function(slide, i){ slide.setAttribute('aria-hidden', i !== active ? 'true' : 'false'); });
+    dots.forEach(function(dot, i){ dot.setAttribute('aria-current', i === active ? 'true' : 'false'); });
+    status.textContent = 'Відгук ' + (active + 1) + ' із ' + slides.length;
+    fitHeight();
+    var image = slides[active].querySelector('img');
+    if (!image.complete) image.addEventListener('load', fitHeight, {once:true});
+  }
+  prev.addEventListener('click', function(){ show(active - 1); });
+  next.addEventListener('click', function(){ show(active + 1); });
+  dots.forEach(function(dot, i){ dot.addEventListener('click', function(){ show(i); }); });
+  viewport.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      show(active + (e.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+  var touchStart = null;
+  viewport.addEventListener('touchstart', function(e){
+    if (e.touches.length === 1) touchStart = {x: e.touches[0].clientX, y: e.touches[0].clientY};
+  }, {passive: true});
+  viewport.addEventListener('touchend', function(e){
+    if (!touchStart || !e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - touchStart.x;
+    var dy = e.changedTouches[0].clientY - touchStart.y;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) show(active + (dx < 0 ? 1 : -1));
+    touchStart = null;
+  }, {passive: true});
+  slides.forEach(function(slide){
+    slide.querySelector('img').addEventListener('load', fitHeight);
+  });
+  window.addEventListener('resize', fitHeight);
+  show(0);
+})();
+</script>
+<div aria-hidden="true" class="qov" id="qov"><div aria-labelledby="quizTitle" aria-modal="true" class="qm" role="dialog" tabindex="-1"><button aria-label="Закрити квіз" class="qx" onclick="closeQ()" type="button">×</button><div class="qh" id="qHead"><h2 id="quizTitle">Безкоштовна <span class="ai">консультація</span></h2></div><div aria-label="Прогрес квізу" class="qprog" id="qP"><div class="qp on"></div><div class="qp"></div><div class="qp"></div><div class="qp"></div></div>
+<div id="qB">
+<section class="qs on" data-s="1"><p class="qstep-label">Крок 1 з 4 · Ніша та продукт</p><h3 class="qq" id="projectLabel">У якій сфері ви працюєте та що продаєте або плануєте продавати?</h3><form class="qf" id="projectForm"><div class="qf-g"><textarea aria-labelledby="projectLabel" id="project" maxlength="600" name="project" placeholder="Наприклад: консультації психолога, курс англійської, наставництво, навчальна програма." required=""></textarea></div><button class="btn btn-p" type="submit">Далі <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></button></form></section>
+<section class="qs" data-s="2"><p class="qstep-label">Крок 2 з 4 · Фінансова ціль</p><h3 class="qq">На який щомісячний дохід від свого продукту ви хочете вийти?</h3><div class="qog"><button class="qo" data-value="До 1 000 €" onclick="pk(this)" type="button"><span class="qoi"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M15 8h-3a4 4 0 0 0 0 8h3M9 10h5m-5 3h5"></path></svg></span><span>До 1 000 €</span></button><button class="qo" data-value="1 000–3 000 €" onclick="pk(this)" type="button"><span class="qoi"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="15" rx="2" width="18" x="3" y="5"></rect><path d="M3 9h18m-6 4h6"></path></svg></span><span>1 000–3 000 €</span></button><button class="qo" data-value="3 000–5 000 €" onclick="pk(this)" type="button"><span class="qoi"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 3v18h18M7 16l5-5 4 4 5-7"></path></svg></span><span>3 000–5 000 €</span></button><button class="qo" data-value="Понад 5 000 €" onclick="pk(this)" type="button"><span class="qoi"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M4 19h16M6 15l5-5 4 3 5-7M15 6h5v5"></path></svg></span><span>Понад 5 000 €</span></button></div><div class="qnav"><button class="qback" onclick="backQ()" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"></path></svg> Назад</button></div></section>
+<section class="qs" data-s="3"><p class="qstep-label">Крок 3 з 4 · Поточний дохід</p><h3 class="qq">Який ваш середній місячний дохід від консультацій, навчання або онлайн-продуктів зараз?</h3><p class="qhint">Враховуйте лише дохід від експертної діяльності.</p><div class="qog"><button class="qo" data-value="До 1 000 €" onclick="pk(this)" type="button"><span class="qoi"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M15 8h-3a4 4 0 0 0 0 8h3M9 10h5m-5 3h5"></path></svg></span><span>До 1 000 €</span></button><button class="qo" data-value="1 000–3 000 €" onclick="pk(this)" type="button"><span class="qoi"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="15" rx="2" width="18" x="3" y="5"></rect><path d="M3 9h18m-6 4h6"></path></svg></span><span>1 000–3 000 €</span></button><button class="qo" data-value="3 000–5 000 €" onclick="pk(this)" type="button"><span class="qoi"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 3v18h18M7 16l5-5 4 4 5-7"></path></svg></span><span>3 000–5 000 €</span></button><button class="qo" data-value="Понад 5 000 €" onclick="pk(this)" type="button"><span class="qoi"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M4 19h16M6 15l5-5 4 3 5-7M15 6h5v5"></path></svg></span><span>Понад 5 000 €</span></button></div><div class="qnav"><button class="qback" onclick="backQ()" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"></path></svg> Назад</button></div></section>
+<section class="qs" data-s="4"><p class="qstep-label">Крок 4 з 4 · Готовність інвестувати</p><p class="qintro">Як показує досвід, щоб пришвидшити фінансовий результат, потрібно інвестувати в розвиток проєкту.</p><h3 class="qq">Чи готові ви інвестувати час та гроші в розвиток проєкту?</h3><div class="qog qog-1col"><button class="qo" data-qual="no" data-value="Не готовий(-а) інвестувати час та гроші" onclick="pkQual(this)" type="button"><span class="qoi"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><span>Не готовий(-а) інвестувати час та гроші</span></button><button class="qo" data-qual="yes" data-value="Так, якщо розумітиму, у що інвестую і який результат можу отримати" onclick="pkQual(this)" type="button"><span class="qoi"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle></svg></span><span>Так, якщо розумітиму, у що інвестую і який результат можу отримати</span></button><button class="qo" data-qual="yes" data-value="Так, маю час та бюджет для розвитку проєкту" onclick="pkQual(this)" type="button"><span class="qoi"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="15" rx="2" width="18" x="3" y="5"></rect><path d="M3 9h18m-6 4h6"></path></svg></span><span>Так, маю час та бюджет для розвитку проєкту</span></button></div><div class="qnav"><button class="qback" onclick="backQ()" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"></path></svg> Назад</button></div></section>
+<section class="qs" data-s="5"><h3 class="qq">Заповніть форму – і оберемо <span class="ai">зручний час</span></h3><form class="qf" id="contactForm"><div class="qf-g"><input aria-label="Ваше ім’я" autocomplete="given-name" id="qN" maxlength="100" name="name" placeholder="Ваше ім’я" required=""/></div><div class="qf-g"><input aria-label="Номер телефону з кодом країни" autocomplete="tel" id="qPh" inputmode="tel" maxlength="24" name="phone" placeholder="Номер телефону з кодом країни" required="" type="tel"/></div><div class="qf-g"><input aria-label="Telegram або Instagram" autocomplete="off" id="qMs" maxlength="100" name="contact" placeholder="Telegram або Instagram" required=""/></div><p class="qsmall">Ваші відповіді та контактні дані будуть передані для організації консультації.</p><button class="btn btn-p" type="submit">Записатися на консультацію <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></button></form><div class="qnav"><button class="qback" onclick="backQ()" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"></path></svg> Назад</button></div></section>
+<section class="qs" data-s="6"><div class="qok"><div class="qok-ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"></path></svg></div><h3>Дякуємо!</h3><p>Вашу заявку надіслано. Ми зв’яжемося з вами найближчим часом.</p><p class="qok-fallback">Якщо Telegram не відкрився автоматично, натисніть кнопку нижче.</p><a class="btn btn-p" href="https://t.me/m/dTPr_gE0MzJi" id="personalLink" rel="noopener noreferrer" target="_blank">Відкрити Telegram <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a></div></section>
+<section class="qs" data-s="7"><div class="qgift"><div class="qgift-ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="13" rx="1" width="18" x="3" y="8"></rect><path d="M3 8h18M12 8v13M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"></path></svg></div><p class="qgift-decline">На жаль, наразі ми не можемо запропонувати вам персональну консультацію, оскільки ви поки не готові інвестувати час і кошти в розвиток свого онлайн-продукту.</p><p><span class="qgift-bonus">Але для вас є бонус — безкоштовна практична інструкція «Як експерту побудувати систему продажів онлайн-продукту».</span></p><a class="btn btn-p qgift-btn" href="https://t.me/leart_firstbot?start=6b0802b0fc8823f6190825fa" rel="noopener noreferrer" target="_blank">Отримати інструкцію в Telegram <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a></div><div class="qnav"><button class="qback" onclick="backQ()" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"></path></svg> Назад</button></div></section>
+</div></div></div><div aria-hidden="true" aria-label="Перегляд відгуків" aria-modal="true" class="consult-lightbox" id="consult-lightbox" role="dialog">
+<button aria-label="Закрити перегляд" class="consult-lightbox__close" id="consult-lightbox-close" type="button">×</button>
+<button aria-label="Попередній відгук" class="consult-lightbox__prev" id="consult-lightbox-prev" type="button">‹</button>
+<img alt="Зображення відгуку у збільшеному форматі" id="consult-lightbox-image"/>
+<button aria-label="Наступний відгук" class="consult-lightbox__next" id="consult-lightbox-next" type="button">›</button>
+<span aria-live="polite" class="consult-lightbox__count" id="consult-lightbox-count"></span>
+</div><script>(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const overlay=$('qov'),modal=overlay.querySelector('.qm'),steps=[...overlay.querySelectorAll('.qs')];
+const final=$('consultation'),hero=document.querySelector('.hero'),sticky=$('consult-sticky');
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let quizFocus=null,cs=1,answers={},advanceTimer=null;
+let entryPoint='Сайт',nonQualifiedLogged=false,submitLocked=false;
+const initialSendLabel=$('contactForm').querySelector('button[type=submit]').innerHTML;
+const consultationWebhook='https://script.google.com/macros/s/AKfycbygIY9pIBGsp2d-P7VGJaX56MYnrH6oM954TVX4feOfdVSiaZDHa2QM2kIY-JHkyT8F/exec';
+const quizUTMs=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+const quizSources={hero:'Перший екран',results:'Блок результатів',final:'Фінальний блок',floating:'Плаваюча кнопка'};
+function sendConsultationLead(status){
+ const params=new URLSearchParams(window.location.search);
+ const utmData={};
+ quizUTMs.forEach(key=>utmData[key]=params.get(key)||'');
+ const data={
+  'Дата':new Date().toLocaleString('uk-UA',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).replace(',',''),
+  'Ім’я':answers.name||'',
+  'Телефон':answers.phone||'',
+  'Telegram':answers.contact||'',
+  'Ніша та продукт':answers.project||'',
+  'Фінансова ціль':answers.point_b||'',
+  'Поточний дохід':answers.point_a||'',
+  'Готовність інвестувати':answers.investment||'',
+  'Статус заявки':status,
+  'Джерело кнопки':entryPoint,
+  ...utmData
+ };
+ // Do not await: retain the existing immediate Telegram handoff.
+ // keepalive allows the browser to continue the request during navigation.
+ try{
+  const request=fetch(consultationWebhook,{method:'POST',mode:'no-cors',body:JSON.stringify(data),keepalive:true});
+  if(request&&typeof request.catch==='function')request.catch(()=>{});
+ }catch(_error){}
+}
+
+const track=window.consultationAnalytics || function(name,data){
+ if(typeof window.gtag==='function')window.gtag('event',name,data||{});
+ if(typeof window.fbq==='function' && ['consultation_quiz_start','consultation_quiz_complete'].includes(name))window.fbq('trackCustom',name,data||{});
+};
+function setInert(on){const main=document.querySelector('main'),footer=document.querySelector('footer');if(main) main.inert=on;if(footer) footer.inert=on;}
+function syncSticky(){if(!hero||!final)return;const below=hero.getBoundingClientRect().bottom<100;const inFinal=final.getBoundingClientRect().top<window.innerHeight-60;
+ const show=below&&!inFinal&&!overlay.classList.contains('open')&&!$('consult-lightbox').classList.contains('open');sticky.classList.toggle('is-visible',show);sticky.setAttribute('aria-hidden',show?'false':'true');}
+window.addEventListener('scroll',syncSticky,{passive:true});window.addEventListener('resize',syncSticky);syncSticky();
+$('consult-sticky-button').addEventListener('click',()=>window.openQ('floating'));
+
+window.openQ=function(placement){if(overlay.classList.contains('open'))return;
+ quizFocus=document.activeElement;answers={};nonQualifiedLogged=false;submitLocked=false;
+ entryPoint=quizSources[placement]||'Сайт';clearTimeout(advanceTimer);advanceTimer=null;
+ $('projectForm').reset();$('contactForm').reset();const sendButton=$('contactForm').querySelector('button[type=submit]');sendButton.disabled=false;sendButton.innerHTML=initialSendLabel;['project','qN','qPh','qMs'].forEach(id=>$(id).setCustomValidity(''));
+ overlay.querySelectorAll('.qo').forEach(o=>o.classList.remove('sel'));
+ overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setInert(true);showStep(1);modal.focus();syncSticky();
+ track('consultation_quiz_start',{placement:placement||'site'});
+};
+window.closeQ=function(){clearTimeout(advanceTimer);advanceTimer=null;overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';setInert(false);quizFocus?.focus();syncSticky();};
+function showStep(n){clearTimeout(advanceTimer);advanceTimer=null;cs=n;
+ steps.forEach(s=>s.classList.toggle('on',Number(s.dataset.s)===n));$('qHead').classList.toggle('compact',n!==1);
+ $('qP').style.display=n>=6?'none':'flex';$('qP').setAttribute('aria-label',`Крок ${Math.min(n,4)} з 4`);
+ $('qP').querySelectorAll('.qp').forEach((d,i)=>{d.classList.toggle('done',i<n-1);d.classList.toggle('on',i===n-1)});
+ modal.scrollTop=0; if(n!==1) modal.focus({preventScroll:true});track('consultation_quiz_step',{step:n});
+}
+function choose(el,next){if(advanceTimer)return;el.closest('.qs').querySelectorAll('.qo').forEach(o=>o.classList.remove('sel'));
+ el.classList.add('sel');advanceTimer=setTimeout(()=>showStep(next),reduced?0:180);}
+window.pk=function(el){if(advanceTimer||![2,3].includes(cs))return;answers[cs===2?'point_b':'point_a']=el.dataset.value;choose(el,cs+1);};
+window.pkQual=function(el){if(advanceTimer||cs!==4)return;answers.investment=el.dataset.value;answers.qualified=el.dataset.qual==='yes';
+ track('consultation_quiz_qualification',{qualified:answers.qualified?'yes':'no'});
+ if(!answers.qualified&&!nonQualifiedLogged){nonQualifiedLogged=true;sendConsultationLead('Нецільовий');}
+ choose(el,answers.qualified?5:7);};
+window.backQ=function(){if(advanceTimer){clearTimeout(advanceTimer);advanceTimer=null}if(cs===7)showStep(4);else if(cs>1)showStep(cs-1);};
+$('project').addEventListener('input',e=>e.target.setCustomValidity(''));
+$('projectForm').addEventListener('submit',e=>{e.preventDefault();if(cs!==1)return;const val=$('project').value.trim();if(!val){$('project').setCustomValidity('Опишіть вашу сферу та продукт.');$('project').reportValidity();return}answers.project=val;showStep(2);});
+['qN','qPh','qMs'].forEach(id=>$(id).addEventListener('input',e=>e.target.setCustomValidity('')));
+$('contactForm').addEventListener('submit',e=>{
+ e.preventDefault();if(cs!==5||!answers.qualified||submitLocked)return;
+ const name=$('qN').value.trim(),phone=$('qPh').value.trim(),contact=$('qMs').value.trim(),digits=phone.replace(/\D/g,'');
+ if(!name){$('qN').setCustomValidity('Вкажіть ваше ім’я.');$('qN').reportValidity();return;}
+ if(digits.length<7||digits.length>15){$('qPh').setCustomValidity('Перевірте номер телефону.');$('qPh').reportValidity();return;}
+ if(!contact){$('qMs').setCustomValidity('Вкажіть Telegram або Instagram.');$('qMs').reportValidity();return;}
+ Object.assign(answers,{name,phone,contact});
+ submitLocked=true;
+ const button=e.currentTarget.querySelector('button[type="submit"]');
+ button.disabled=true;button.textContent='Надсилаємо...';
+ sendConsultationLead('Цільовий');
+ // Count a Lead only after the qualified visitor has submitted valid contact details.
+ // Do not count quiz opens, step changes or unqualified guide requests as leads.
+ // With the existing no-cors webhook, the browser cannot confirm Google Sheets delivery.
+ try{
+  if(typeof window.fbq==='function')window.fbq('track','Lead',{
+   content_name:'Безкоштовна персональна консультація',
+   content_category:'Кваліфікована заявка'
+  });
+  if(typeof window.gtag==='function')window.gtag('event','generate_lead',{method:'consultation_quiz'});
+ }catch(_trackingError){}
+ track('consultation_quiz_complete',{qualified:'yes',handoff:'telegram'});
+ showStep(6);
+ // Telegram Business deep link automatically offers the preconfigured text in the chat's message input.
+ // Browser security prevents websites from sending a Telegram message on the visitor's behalf.
+ window.open($('personalLink').href,'_blank','noopener,noreferrer');
+});
+$('personalLink').addEventListener('click',()=>track('consultation_telegram_open',{source:'quiz'}));
+const giftLink=overlay.querySelector('.qgift-btn'); giftLink.addEventListener('click',()=>track('consultation_guide_open',{source:'quiz'}));
+overlay.addEventListener('click',e=>{if(e.target===overlay)window.closeQ()});
+function trapFocus(e,dialog){if(e.key!=='Tab')return;const nodes=[...dialog.querySelectorAll('a[href],button,input,textarea,[tabindex="0"]')].filter(el=>!el.disabled&&el.getClientRects().length);const first=nodes[0],last=nodes[nodes.length-1];if(!first)return;
+ if(e.shiftKey&&(document.activeElement===first||document.activeElement===dialog)){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+const lb=$('consult-lightbox'),lbImage=$('consult-lightbox-image'),images=[...document.querySelectorAll('.review-carousel-slide .review-carousel-image')];let lbIndex=0,lbFocus=null;
+function showImage(i){lbIndex=(i+images.length)%images.length;lbImage.src=images[lbIndex].src;lbImage.alt=`Зображення відгуку ${lbIndex+1} з ${images.length}`;$('consult-lightbox-count').textContent=`${lbIndex+1} / ${images.length}`;}
+function openLight(i){lbFocus=document.activeElement;showImage(i);lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setInert(true);$('consult-lightbox-close').focus();syncSticky()}
+function closeLight(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');document.body.style.overflow='';setInert(false);lbFocus?.focus();syncSticky()}
+images.forEach((im,i)=>{im.addEventListener('click',()=>openLight(i));im.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLight(i)}})});
+$('consult-lightbox-close').addEventListener('click',closeLight);$('consult-lightbox-prev').addEventListener('click',()=>showImage(lbIndex-1));$('consult-lightbox-next').addEventListener('click',()=>showImage(lbIndex+1));lb.addEventListener('click',e=>{if(e.target===lb)closeLight()});
+document.addEventListener('keydown',e=>{if(lb.classList.contains('open')){if(e.key==='Escape')closeLight();else if(e.key==='ArrowLeft')showImage(lbIndex-1);else if(e.key==='ArrowRight')showImage(lbIndex+1);trapFocus(e,lb)}else if(overlay.classList.contains('open')){if(e.key==='Escape')window.closeQ();else trapFocus(e,modal)}});
+// Progressive enhancement: content stays visible on unsupported browsers or reduced motion.
+if('IntersectionObserver' in window&&!reduced){const items=[...document.querySelectorAll('.consult-reveal')];const observer=new IntersectionObserver(entries=>{entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('is-visible');observer.unobserve(en.target)}})},{threshold:.08,rootMargin:'0px 0px 24px 0px'});items.forEach(item=>observer.observe(item));document.documentElement.classList.add('js-reveal');}
+})();</script></body>
+</html>
