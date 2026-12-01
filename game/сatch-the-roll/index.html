@@ -734,7 +734,7 @@ function beginRound(){
  $("play").classList.remove("hurry");
  updateHud();
  $("status-toast").hidden=true;
- $("introFill").style.transform="scaleX(1)";
+ $("introFill").style.transform="scaleX(0)";
  $("round-intro").hidden=state.introRemaining===0;
 }
 function completeRound(){
@@ -839,7 +839,7 @@ function tick(now){
  if(state.introRemaining>0){
   lastFrame=now;
   state.introRemaining=Math.max(0,state.introRemaining-elapsedSinceFrame);
-  $("introFill").style.transform="scaleX("+(state.introRemaining/firstRoundIntro)+")";
+  $("introFill").style.transform="scaleX("+(1-state.introRemaining/firstRoundIntro)+")";
   if(state.introRemaining===0)$("round-intro").hidden=true;
   frame=requestAnimationFrame(tick);return;
  }
