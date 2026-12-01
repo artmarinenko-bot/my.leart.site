@@ -376,7 +376,7 @@ main #goal {font-size:19px}
 <h3 id="discount"></h3><p id="discountInfo"></p>
 <div class="code" id="code"></div>
 <p class="small muted" id="deadline"></p>
-<a class="button primary" id="use" href="#menu">Використати промокод</a>
+<a class="button primary" id="use" href="https://t.me/m/x4b5o1AHMzZi" target="_blank" rel="noopener">Використати промокод</a>
 <button type="button" id="sharePromo">Поділитися промокодом</button>
 <p class="small muted" id="promoStatus" role="status"></p>
 <p class="small muted" id="demo"></p>
@@ -992,7 +992,6 @@ function finish(){
  $("rank").textContent=title;$("summary").textContent=score+" із "+maxScore+" балів · "+rolls+" із 6 сетів";
  $("discount").textContent="Твоя знижка "+amount+"%";
  $("discountInfo").textContent=level? "Ціль виконано у "+level+" із 3 раундів":"Знижка за участь";
- $("use").textContent="Замовити зі знижкою "+amount+"%";
  $("code").textContent=code;
  $("demo").textContent=offer.url?"":"Демонстраційний промокод";
  $("demo").hidden=Boolean(offer.url);
@@ -1081,11 +1080,8 @@ $("startButton").onclick=start;$("again").onclick=start;$("pause").onclick=pause
 $("share").onclick=share;$("sharePromo").onclick=sharePromo;
 $("storyBack").onclick=()=>show("result","share");
 $("use").addEventListener("click",event=>{
- if(!offerActive()){event.preventDefault();return;}
- if(offer.url)return;
- event.preventDefault();show("menu","menuTitle");
+ if(!offerActive())event.preventDefault();
 });
-if(offer.url){$("use").href=offer.url;$("use").target="_blank";$("use").rel="noopener";}
 $("menuBack").onclick=()=>show("result","use");
 $("menuList").replaceChildren(...recipes.map(([name])=>{const li=document.createElement("li");li.textContent=name;return li;}));
 stage.addEventListener("pointerdown",event=>{stage.setPointerCapture(event.pointerId);move(event);});
